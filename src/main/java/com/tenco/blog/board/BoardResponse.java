@@ -48,15 +48,23 @@ public class BoardResponse {
         private String username;
         private Integer userId; //  user PK
         private boolean isOwner;
+        private Boolean premium; // 유료 게시글 여부
+        private Boolean isPurchased; // 현재 로그인 사용자의 구매 여부
 
         public DetailDTO(Board board) {
             this.id = board.getId();
             this.title = board.getTitle();
             this.content = board.getContent();
+            this.premium = board.getPremium();
             if(board.getUser() != null) {
                 this.username = board.getUser().getUsername();
                 this.userId = board.getUser().getId();
             }
+        }
+
+        public DetailDTO(Board board, Boolean isPurchased) {
+            this(board);
+            this.isPurchased = isPurchased;
         }
 
         // 소유자 확인
@@ -64,11 +72,7 @@ public class BoardResponse {
             if(sessionUserId == null) {
                 return false;
             }
-            if (sessionUserId.equals(this.userId)) {
-                return true;
-            } else {
-                return false;
-            }
+            return sessionUserId.equals(this.userId);
         }
 
     } // end of DetailDTO inner class

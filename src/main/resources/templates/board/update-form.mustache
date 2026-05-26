@@ -14,9 +14,13 @@
                            placeholder="enter title" value="{{board.title}}">
                 </div>
                 <div class="mb-3">
-                    <textarea type="text" name="content" rows="5" class="form-control" placeholder="enter title">
-                        {{board.content}}
-                    </textarea>
+                    <textarea type="text" name="content" rows="5" class="form-control" placeholder="enter title">{{board.content}}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <input type="checkbox" id="premium" name="premium"
+                           {{#board.premium}}checked{{/board.premium}}>
+                    <label for="premium" class="form-check-label">유료 게시글로 전환</label>
                 </div>
                 <button class="btn btn-primary">글수정 완료</button>
             </form>

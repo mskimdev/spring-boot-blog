@@ -18,12 +18,30 @@
 
     <!-- 게시글 내용 섹션 -->
     <div>
-        <h2><b>{{board.title}}</b></h2>
+        <h2><b>{{board.title}}</b> {{#board.premium}}<span class="badge bg-warning">유료</span>{{/board.premium}}</h2>
         <hr />
         <div class="m-4 p-2">
-            {{board.content}}
+
+            <!-- 로그인 시 : 이미 구매했다면 보여야 함-->
+            {{#sessionUser}}
+                {{#canRead}} <!-- canRead = true -->
+                    {{board.content}}
+                {{/canRead}}
+                {{^canRead}} <!-- canRead = false -->
+                    <form action="/board/{{board.id}}/purchase" method="post"
+                          onsubmit="return confirm('구매하시겠습니까?')">
+                        <button type="submit" class="btn btn-primary">구매하기(500p)</button>
+                    </form>
+                {{/canRead}}
+            {{/sessionUser}}
+
+            <!-- 비 로그인 시 : 보여주면 안됌-->
+            {{^sessionUser}}
+                <a href = "/login-form" class="btn btn-outline-primary">로그인 후 구매 가능</a>
+            {{/sessionUser}}
         </div>
     </div>
+
 
     <!-- 댓글 섹션 시작 -->
     <div class="card mt-3">

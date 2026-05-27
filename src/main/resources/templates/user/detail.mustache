@@ -51,15 +51,13 @@
                 <p class="form-control-plaintext">
                     <span id="pointDisplay">{{user.point}}</span> p
                 </p>
-
-                <div class="input-group" style="max-width: 350px">
-                    <input type="number" id="chargeAmount" class="form-control" value="1000"/>
-                    <button type="button" class="btn btn-outline-success" onclick="callChargeApi()">포인트 충전</button>
-                </div>
             </div>
 
-            <div class="mb-3">
-                <a href="/user/update-form" class="btn btn-primary" >회원정보 수정</a>
+            <div class="d-flex flex-column gap-2">
+                <a href="/user/point/charge" class="btn btn-success" >포인트 충전(PG)</a>
+                {{#user.local}}
+                    <a href="/user/update-form" class="btn btn-primary" >회원정보 수정</a>
+                {{/user.local}}
                 <a href="/board/list" class="btn btn-secondary" >게시글 목록</a>
             </div>
 
